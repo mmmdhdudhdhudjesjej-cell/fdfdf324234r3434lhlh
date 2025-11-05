@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "backend.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/backend.js"
+    },
+    {
+      "src": "/(.*\\.png|.*\\.jpg|.*\\.jpeg|.*\\.gif|.*\\.webp|.*\\.svg|.*\\.ico)",
+      "dest": "/backend.js"
+    },
+    {
+      "src": "/admin/?$",
+      "dest": "/admin.html"
+    },
+    {
+      "src": "/admin/(.*)",
+      "dest": "/admin.html"
+    },
+    {
+      "src": "/(.*\\.js|.*\\.css)",
+      "dest": "/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}
